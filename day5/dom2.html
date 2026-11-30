@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+
+</script>
+<body>
+    name
+    <input type="text" name="" id="input">
+    <button class="btn" onclick="langName(document.getElementById('input').value)" >Butn</button>
+    <div class="parent">
+        <div class="child">Mon</div>
+        <div class="child">Tue</div>
+        <div class="child">Wed</div>
+        <div class="child">Thu</div>
+    </div>
+
+    <ul class="ul1">
+        <li>AAA</li>
+        <li>BBB</li>
+        <li>CCC</li>
+        <li>DDD</li>
+    </ul>
+</body>
+<script>
+    
+    const parent = document.querySelector('.parent')
+
+    ///////
+
+
+    function langName(params) {
+        let text = document.getElementById('input')
+console.log(params)
+        console.log(text.value)
+        const newEle = document.createElement('li')
+        newEle.innerText = params
+
+        parent.appendChild(newEle)
+    }
+
+    // EDIT
+
+    let f = document.querySelector("li:nth-child(2)")
+    f.innerHTML = 'ssd'
+    console.log(f)
+
+    ////
+
+    let newlI2 = document.createElement('li')
+    let r = document.createTextNode("AAAAAAAA")
+    newlI2.appendChild(r)
+    f.replaceWith(newlI2)
+
+
+
+ //   langName("pppp")
+
+    // console.log(parent)
+    // const second = parent.children[1];
+    // second.style.color = 'blue'
+    // const first = parent.firstElementChild.innerHTML;
+    // console.log("First : " + first)
+    // const last = parent.lastElementChild.innerHTML;
+    // console.log("Last : " + last)
+
+    // for (let i = 0; i < parent.children.length; i++) {
+    //     console.log(parent.children[i])
+        
+    // }
+
+    // const first2 = document.querySelector('.child')
+    // console.log(first2.parentElement)
+
+    // //Next ele
+
+    // const next = document.querySelector('.child')
+
+    // console.log("next : " + first2.nextElementSibling.innerHTML)
+
+    // console.log(parent.childNodes)
+
+    // ///
+    // let div = document.createElement('div')
+
+    // console.log(div)
+
+    // div.setAttribute('id',Date.now())
+    // div.setAttribute('class',"class1")
+    
+    // //div.innerText = 'hello'
+
+    // //parent.appendChild(div)
+
+    // let textNode = document.createTextNode(`Heksdfsd sdfsdfdgf`);
+    // div.appendChild(textNode)
+
+    // document.body.appendChild(div)
+    // //document.appendChild(div)
+
+</script>
+</html>

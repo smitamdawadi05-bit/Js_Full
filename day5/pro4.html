@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main{
+            margin-top: 100px;
+            height: 200px;
+            width: 400px;
+             padding: 20px;
+           
+            
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Guess a Number</h2>
+
+    <div class="main">
+        <label for="">Enter Number</label>
+        <input type="text" name="" id="text">
+        <input type="submit" value="submit" onclick="clickBtn()">
+        <br><br>
+
+        <span>Previous Guess : </span>
+        <div id="prev"></div>
+        <br>
+
+        <span>Guessing Remaining : </span>
+        <div id="chance"></div>
+        <br>
+    </div>
+</body>
+<script>
+
+    let ran = Math.round(Math.random()* (100-1+1) + 1)
+    console.log(ran)
+
+    let arr = [];
+
+    function clickBtn() {
+        const text = document.getElementById('text')
+        
+        if(text.value == ran)
+        {
+            console.log("True")
+            let h2 = document.createElement('h3')
+            h2.innerHTML = '🎉 Congrats 🎊'
+            document.body.appendChild(h2)
+            return
+        }
+        else{
+            let str = ''
+
+            arr.push(text.value)
+            for (let i = 0; i < arr.length; i++) {
+                str += arr[i] + " , "
+                
+            }
+            let c = 10-arr.length;
+            if(c == 0)
+            {
+                let h2 = document.createElement('h3')
+                h2.innerHTML = '🎉 Try Again 🎊'
+                document.body.appendChild(h2)
+                return
+            }
+            document.getElementById('prev').innerHTML = `${str}`
+             document.getElementById('chance').innerHTML = `${c}`
+
+        }
+    }
+
+</script>
+
+</html>

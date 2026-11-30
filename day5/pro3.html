@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main{
+            margin-top: 150px;
+            background-color: blue;
+            color: white;
+            height: 50px;
+            width: 200px;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-weight: 900;
+            font-size: larger;
+        }
+    </style>
+</head>
+<body onload="loadDate()">
+    <div class="main" id="time">
+
+    </div>
+</body>
+<script>
+    let time = document.getElementById('time');
+
+    function loadDate() {
+       
+
+        setInterval(()=>{
+             let t = new Date()
+             
+             time.innerHTML = `${t.getHours()} : ${t.getMinutes()} : ${t.getSeconds()}`
+             //console.log(t.getHours(), t.getMinutes(),t.getSeconds())
+        },1000)
+
+       
+    }
+</script>
+</html>

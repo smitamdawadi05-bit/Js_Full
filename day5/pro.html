@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color:black;
+            color: white;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .containeer
+        {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .main
+        {
+            margin-top: 50px;
+            height: 400px;
+            width: 500px;
+            background-color: aqua;
+        }
+        .btn-color{
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .btn .box{
+            border: 1px solid white;
+            height: 100px;
+            width: 100px;
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to color Picker</h1>
+    <div class="containeer">
+        <div class="main">
+
+        </div>
+        <div class="btn-color">
+        <input type="color" name="" id="colorPicker" oninput="changeColor(this.value)">
+    </div>
+    <br><br>
+    
+    <div style="display: flex;" class="btn">
+        <div class="box" style="background-color: yellow;" onclick="changeColor('yellow')">Yellow</div>
+        <div class="box" style="background-color: red;" onclick="changeColor('red')">Red</div>
+        <div class="box" style="background-color: blue;" onclick="changeColor('blue')">Blue</div>
+        <div class="box" style="background-color: green;" onclick="changeColor('green')">Green</div>
+    </div>
+
+    
+</body>
+<script>
+    const colorPicker = document.getElementById('colorPicker')
+
+    function changeColor(params) {
+        console.log(params)
+        const b = document.querySelector('.main')
+        b.style.backgroundColor=params
+        
+    }
+
+    
+</script>
+</html>

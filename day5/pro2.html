@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        form
+        {
+            margin-top: 100px;
+            border: 1px solid black;
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <form  id="form">
+         <label for="">Height</label>
+        <input type="text" name="" id="height">
+        <br><br>
+
+        <label for="">Weight</label>
+        <input type="text" name="" id="weight">
+        <br><br>
+
+        <input type="submit" name="" value="submit" id="submit">
+        <br><br>
+    </form>
+
+    <br><br>
+    <div id="result"></div>
+   
+</body>
+<script>
+    document.getElementById('form')
+    .addEventListener('submit',(e)=>{
+        e.preventDefault()
+        const h = parseInt(document.getElementById('height').value)
+        const w = parseInt(document.getElementById('weight').value)
+        const res = (document.getElementById('result'))
+
+        if(isNaN(h))
+        {
+            res.innerHTML = 'Enter Height Value'
+        }
+        else if(isNaN(w))
+        {
+            res.innerHTML = 'Enter Width Value'
+        }
+        else{
+            let r = (w/((h*h)/10000)).toFixed(2)
+            console.log(r)
+            res.innerHTML = `Result : ${r}`
+        }
+        //console.log(h, " ", w)
+    })
+</script>
+</html>

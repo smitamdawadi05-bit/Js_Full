@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="newHead">Hello World</h1>
+    <h3 class="h3">Lorem ipsum dolor sit amet.</h3>
+    <h3 class="h3">Lorem ipsum dolor sit amet.</h3>
+    <h3 class="h3">Lorem ipsum dolor sit amet.</h3>
+
+    <ul>
+        <li class="li">sdfdf</li>
+    </ul>
+    <input type="text" name="" id="text">
+    <button  id="btn">Click</button>
+
+    <ul id="ul">
+        <li class="li">AAA</li>
+        <li class="li">BBB</li>
+        <li class="li">CCC</li>
+        <li class="li">DDD</li>
+    </ul>
+</body>
+<script>
+    let h1= document.getElementById('newHead')
+
+    h1.style.color = 'red'
+
+    let listH1 = document.getElementsByClassName('h3')
+
+    console.log(typeof(listH1))
+
+    let arr = Array.from(listH1)
+
+    arr.forEach((num)=>{
+        num.style.color = 'yellow'
+    })
+
+    /////
+
+   let t = document.getElementById('text')
+
+    let ul = document.getElementById('ul')
+
+    let arr2 = Array.from(ul.querySelectorAll('li'))
+
+
+   document.getElementById('btn').addEventListener('click',()=>{
+    console.log(t.value)
+    let c = 1;
+    arr2.forEach((num)=>{
+        if(c == parseInt(t.value))
+        {
+           num.style.color='blue'
+        }
+        c++;
+        
+    })
+   })
+ 
+   
+</script>
+</html>
