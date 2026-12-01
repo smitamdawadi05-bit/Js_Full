@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    console.log("AAA")
+    const stop = setTimeout(()=>{
+        document.querySelector('h1').innerHTML = "Welcome to Web"
+    },5000)
+
+    var stop2;
+     document.getElementById('start')
+    .addEventListener('click',()=>{
+         stop2 = setInterval(changeColor,1000)
+    })
+
+
+    document.getElementById('stop')
+    .addEventListener('click',()=>{
+        console.log("Stop")
+        clearTimeout(stop)
+        clearInterval(stop2)
+    })
+
+    function changeColor()
+    {
+        let str = "#"
+        let hex = "0123456789ABCDEF";
+        for (let i = 0; i < 6; i++) {
+            str += hex[Math.round(Math.random()*16 )]
+            
+        }
+        
+        document.body.style.backgroundColor = str
+        console.log(str)
+    }
+
+
+   
+    console.log("BBB")
+
+    //changeColor()
+</script>
+</html>

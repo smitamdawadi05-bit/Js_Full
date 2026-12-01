@@ -30,6 +30,7 @@ let obj = {
     name : "ALex",
     age : 34
 }
+
 function myFunc4(obj) {
     console.log(obj.name)
     console.log(obj.age)

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <img id="image" alt="" srcset="">
+
+    <button id="btn">Click Me!</button>
+    
+</body>
+<script>
+
+    document.getElementById('btn')
+    .addEventListener('click',()=>{
+         let xhr = new XMLHttpRequest()
+    console.log(xhr.readyState) //0
+
+        xhr.open("get","https://randomuser.me/api",true)
+
+    console.log(xhr.readyState) //1
+        xhr.onreadystatechange =function () {
+            console.log(xhr.status)
+            console.log(xhr.readyState)
+            
+            if(xhr.readyState == 4 && xhr.status == 200)
+            {
+                let data = JSON.parse(xhr.responseText)
+                console.log(data)
+                console.log(data.results[0].gender)
+                console.log(data.results[0].picture.large)
+            document.getElementById('image').src = data.results[0].picture.large
+            }
+        }
+
+    
+    xhr.send()
+
+    })
+   </script>
+</html>
