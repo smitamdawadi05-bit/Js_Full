@@ -139,6 +139,7 @@ console.log(c)
 
 let v = j.reduce((acc,curr)=>acc+curr,0)
 
+
 console.log(v)
 
 let cart = [

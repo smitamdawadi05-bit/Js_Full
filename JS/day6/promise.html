@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    // promise().then().catch().finally()
+    let error = false
+    let p1 = new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+
+            if(error)
+            {
+                reject("Error : 10110.....")
+            }else{
+             console.log("Complted !");
+            resolve({
+                id: 100,
+                name:"Alex"
+            })
+        }
+        },5000) 
+    })
+
+    // p1.then((data)=>{
+    //     console.log("ID : " + data.id + " Name : " + data.name)
+    //     console.log("New Response")
+    // })
+    // .catch((error)=>{
+    //     console.log("Eror" + error)
+    // })
+    // .finally(()=>{
+    //     console.log("Finally")
+    // })
+
+    // Async Await
+
+    async function consumePromis() {
+        try {
+            const res = await p1
+            console.log(res)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    consumePromis()
+
+
+    /////////
+
+    async function loadUser() {
+        try 
+        {
+            let res = await fetch('https://randomuser.me/api')
+
+            console.log(res)
+
+            let d = await (res.json())
+
+            console.log(d)    
+        } catch (error) {
+            console.log(error)            
+        }
+        
+    }
+
+    loadUser()
+
+    ////////
+
+    fetch('https://randomuser.me/api')
+    .then((res)=>{
+        let c = res.json()
+        console.log(c)
+    })
+    .catch((error)=>console.log(error))
+</script>
+
+///instanceof
+</html>

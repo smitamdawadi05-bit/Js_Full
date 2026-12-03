@@ -28,6 +28,12 @@
             
             if(xhr.readyState == 4 && xhr.status == 200)
             {
+                // Get a single specific header (case-insensitive)
+    console.log("Content-Type:", xhr.getResponseHeader("Content-Type"));
+    
+    // Get all response headers as one string
+    console.log("All Headers:\n", xhr.getAllResponseHeaders());
+    
                 let data = JSON.parse(xhr.responseText)
                 console.log(data)
                 console.log(data.results[0].gender)
