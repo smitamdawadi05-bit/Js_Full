@@ -21,6 +21,7 @@ let arr = [
 
 let http = require('http')
 let env = require('dotenv').config()
+const fs = require('fs')
 
 
 console.log(`File is rinning on Port ${process.env.PORT}`)
@@ -33,11 +34,26 @@ console.log(`File is rinning on Port ${process.env.PORT}`)
 http.createServer((req,res)=>{
 
     res.setHeader("Content-type","text/html");
+
+    if (req.url === "/wolf.jpg") {
+    fs.readFile('./node_file/wolf.jpg',(err,data)=>{
+        if(err)
+        {
+            res.writeHead(404)
+            res.end("Imag not found")
+        }
+        else{
+            res.writeHead(200,{'Content-type': "image/jpeg"})
+            res.end(data)
+        }
+    })
+    return;
+}
     
     if(req.url=="/login")
     {
         res.write(`
-                <img src = 'node_file/wolf (2).jpg' height='100px' width='100px'>
+                <img src = 'node_file/wolf.jpg' height='100px' width='100px'>
             `)
         res.write("<h1>Login Page</h1>")
     }
