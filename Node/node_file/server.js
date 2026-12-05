@@ -37,7 +37,7 @@ http.createServer((req,res)=>{
     if(req.url=="/login")
     {
         res.write(`
-                <img src = 'wolf (2).jpg' height='100px' width='100px'>
+                <img src = 'node_file/wolf (2).jpg' height='100px' width='100px'>
             `)
         res.write("<h1>Login Page</h1>")
     }
