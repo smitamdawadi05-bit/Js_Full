@@ -36,6 +36,7 @@ http.createServer((req,res)=>{
     
     if(req.url=="/login")
     {
+        res.write("hffff")
         res.write("<h1>Login Page</h1>")
     }
     else if(req.url=="/register")
