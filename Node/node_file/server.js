@@ -36,7 +36,9 @@ http.createServer((req,res)=>{
     
     if(req.url=="/login")
     {
-        res.write("hffff")
+        res.write(`
+                <img src = 'wolf (2).jpg' height='100px' width='100px'>
+            `)
         res.write("<h1>Login Page</h1>")
     }
     else if(req.url=="/register")
