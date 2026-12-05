@@ -32,7 +32,7 @@ console.log(`File is rinning on Port ${process.env.PORT}`)
     // codde written inside the http.createServer((req,res) exexcutes only when the browser page is refreshed
 http.createServer((req,res)=>{
 
-    
+    res.setHeader("Content-type","application/json");
     
     if(req.url=="/login")
     {
