@@ -22,6 +22,7 @@ let arr = [
 let http = require('http')
 let env = require('dotenv').config()
 const fs = require('fs')
+const path = require('path');
 
 
 console.log(`File is rinning on Port ${process.env.PORT}`)
@@ -54,7 +55,7 @@ http.createServer((req,res)=>{
     if(req.url=="/login")
     {
         res.write(`
-                <img src = '/wolf.jpg' height='100px' width='100px'>
+                <img src = 'wolf.jpg' height='100px' width='100px'>
             `)
         res.write("<h1>Login Page</h1>")
     }
