@@ -35,7 +35,7 @@ http.createServer((req,res)=>{
 
     res.setHeader("Content-type","text/html");
 
-    if (req.url === "/wolf.jpg") {
+    if (req.url === "./node_file/wolf.jpg") {
     fs.readFile('./node_file/wolf.jpg',(err,data)=>{
         if(err)
         {
