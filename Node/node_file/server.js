@@ -35,8 +35,9 @@ http.createServer((req,res)=>{
 
     res.setHeader("Content-type","text/html");
 
-    if (req.url === "./node_file/wolf.jpg") {
-    fs.readFile('./node_file/wolf.jpg',(err,data)=>{
+    if (req.url === "/wolf.jpg") {
+        const imgPath = path.join(__dirname, 'wolf.jpg');
+    fs.readFile(imgPath,(err,data)=>{
         if(err)
         {
             res.writeHead(404)
@@ -53,7 +54,7 @@ http.createServer((req,res)=>{
     if(req.url=="/login")
     {
         res.write(`
-                <img src = './node_file/wolf.jpg' height='100px' width='100px'>
+                <img src = '/wolf.jpg' height='100px' width='100px'>
             `)
         res.write("<h1>Login Page</h1>")
     }
