@@ -1,0 +1,55 @@
+console.log("Hello")
+
+let arr = [
+    {
+        id:100,
+        name:"John",
+        age:78
+    },
+    {
+        id:101,
+        name:"Marry",
+        age:56,
+    }
+    ,
+    {
+        id:102,
+        name:"Peter",
+        age:23
+    }
+]
+
+let http = require('http')
+let env = require('dotenv').config()
+
+
+console.log(`File is rinning on Port ${process.env.PORT}`)
+
+    // const arg = process.argv;
+    // const port = arg[2]
+    // console.log(arg[2]);
+
+    // codde written inside the http.createServer((req,res) exexcutes only when the browser page is refreshed
+http.createServer((req,res)=>{
+
+    
+    
+    if(req.url=="/login")
+    {
+        res.write("<h1>Login Page</h1>")
+    }
+    else if(req.url=="/register")
+    {
+        res.write("<h1>Register Page</h1>")
+    }
+    else
+    {
+        res.write("<H1>Other Page</H1>")
+    }
+    console.log(arr)
+    res.write(JSON.stringify(arr))
+    res.end()
+
+    
+    
+}).listen(process.env.PORT)

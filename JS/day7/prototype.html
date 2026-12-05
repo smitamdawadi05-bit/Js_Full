@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    hello
+</body>
+<script>
+    let arr = ['aaa','bbb','ccc']
+
+    let obj = {
+        id:100,
+        name:"Alex"
+    }
+
+    let str =  "hhh "
+
+    //// Array.prototype
+
+    Array.prototype.helloSmit = function(){  // Make sure Array.prototype allows method for all array accessible
+        console.log("Hello Smit")
+    }
+
+    arr.helloFan  = function () { // Make sure arr.propertyName allows method for specific array
+        console.log("HHHH")
+    }
+
+    /////  Same thing Appears for a String  /////
+    
+    // For an Object -> obj.prototype.property appears for all objects, strings and array as finally, all array and string are converted to Object 
+
+    Object.prototype.byeSmit = function () {
+        console.log("Bye Smit")
+    }
+
+    arr.helloSmit()
+    arr.helloFan()
+
+    console.log("For Array :"), arr.byeSmit()
+    console.log("For String : "),str.byeSmit()
+    console.log("For Obj : "),obj.byeSmit()
+
+    ///////
+
+    obj.byeSmit2= function(){   /// Make sure for obj.property appears only for specific object
+        console.log("Bye 2 Smit")
+    }
+
+    obj.byeSmit2()
+    //arr.byeSmit2()
+
+
+    //////////////////  General Terms Inheritance In JS //////////////////
+
+    const Animal = {
+        type : "Living Being",
+        ability : function () {
+            console.log("We can walk, swim and eat")
+        }
+    }
+
+    const Dog = {
+        name : "Dog",
+        __proto__:Animal  // It allows Dog class to inherit the property and methods of Animal Class
+    }
+
+    Dog.ability() // In this manner Inheritance works in JS
+
+
+
+    //////////////////  How new keyword internally works //////////////////
+
+    /*
+    1. Creates a brand-new empty object: {}.
+
+    2. Links the prototype: Connects this new object's hidden [[Prototype]] (__proto__) to User.prototype. 
+       This is how the new object inherits shared methods and why instanceof works.
+
+    3. Binds this and runs the function: Calls User("Smit") with this pointing to the newly
+       created object, so lines like this.name = name attach properties directly to it.
+
+    4. Returns the object automatically: Returns this (the new object) at the end, even 
+        though you didn't write a return statement.
+
+        
+
+        /// Actual Code ///
+
+        function User(name, age) {
+            this.name = name;
+            this.age = age;
+            }
+
+        User.prototype.greet = function () {
+            console.log(`Hi, I'm ${this.name}`);
+        };
+
+        const u1 = new User("Smit", 22);
+
+
+        ///  Internal Implementation  ///
+
+        function myNew(Constructor, ...args) {
+            // 1. Create a new empty object
+            const obj = {};
+
+            // 2. Link its prototype to Constructor.prototype
+            Object.setPrototypeOf(obj, Constructor.prototype);
+
+            // 3. Call the constructor with `this` set to `obj`
+            const result = Constructor.apply(obj, args);
+
+            // 4. Return `result` if the constructor explicitly returned an object; otherwise return `obj`
+            return (result !== null && (typeof result === "object" || typeof result === "function"))
+                ? result
+                : obj;
+        }
+
+            const u2 = myNew(User, "Smit", 22);
+            u2.greet(); // "Hi, I'm Smit"
+            console.log(u2 instanceof User); // true
+
+    */
+
+</script>
+</html>
