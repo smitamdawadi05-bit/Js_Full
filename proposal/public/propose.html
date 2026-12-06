@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: url('p1.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 360px;
+      width: 90%;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+    p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+    button {
+      padding: 12px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    .yes-btn {
+      background-color: #25D366;
+      color: white;
+    }
+    .no-btn {
+      background-color: #ff4d4d;
+      color: white;
+    }
+    </style>
+</head>
+<body onload="getNumber()">
+     <div class="card">
+    <h1>Will you be mine? ❤️</h1>
+    <p id="para">I have been wanting to ask you this for a long time.</p>
+    <div class="btn-group">
+      <button class="yes-btn" onclick="sendWhatsApp('YES')">Yes! 💖</button>
+      <button class="no-btn" onclick="sendWhatsApp('NO')">No</button>
+    </div>
+  </div> 
+
+   <script>
+    var num;
+    function getNumber() {
+         console.log(window.location.search)
+        const params = new URLSearchParams(window.location.search)
+
+        num = params.get('phone')
+        const name = params.get('name')
+        const msg = params.get('message')
+
+        
+        document.getElementById('para').innerHTML = msg + ". " + "I have been wanting to ask you this for a long time." + " Your Lovely, " + name + " ..."
+        console.log(parseInt(num))
+    }
+
+    function sendWhatsApp(answer) {
+       
+        //I have been wanting to ask you this for a long time.
+
+      // 1. Replace with your WhatsApp number (country code + number, NO '+' or spaces)
+      // Example for India: "919876543210"
+      const phoneNumber = `${num}`;
+
+      // 2. Customize the messages
+      let message = "";
+      if (answer === "YES") {
+        message = "Yes! I accept your proposal \u2764\uFE0F";
+      } else {
+        message = "Sorry, my answer is No.";
+      }
+
+      // 3. Open WhatsApp with the pre-filled message
+      const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }   
+  </script>
+</body>
+</html>

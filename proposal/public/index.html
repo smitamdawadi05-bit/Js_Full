@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Question</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+  <style>
+     body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-image: url('p1.jpg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .form{
+        height: 500px;
+        width: 300px;
+        border: 1px solid black;
+        border-radius: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.25);
+    }
+    .input{
+        background-color: transparent;
+        border: 2px solid rgb(226, 140, 155);
+        border-radius: 30px;
+        outline: none;
+        box-shadow: none;
+        text-align: center;
+        font-size: larger;
+        font-family: 'Playfair Display';
+    }
+    textarea{
+        width: 230px;
+        height: 80px;
+        font-family: 'Playfair Display';
+        background-color: transparent;
+        border: 2px solid rgb(226, 140, 155);
+        border-radius: 30px;
+        outline: none;
+        box-shadow: none;
+        text-align: center;
+        font-size: larger;
+    }
+    
+    h1 {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: 2.8rem;
+    text-align: center;
+    color: #c2185b;
+    margin-bottom: 4px;
+  }
+
+   .sub {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #8e3a59;
+    margin-bottom: 26px;
+  }
+
+
+  #btn {
+    display: block;
+    width: 80%;
+    padding: 7px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1 rem;
+    letter-spacing: .5px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6f9c, #e91e63);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(233, 30, 99, 0.35);
+    transition: transform .15s, box-shadow .15s;
+  }
+
+  button:hover  { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(233, 30, 99, 0.45); }
+  button:active { transform: translateY(0); }
+  </style>
+</head>
+<body >
+
+    <div class="main">
+        <div class="form">
+            <h1>Dear Love ♥</h1>
+             <p class="sub">Send a little message from the heart</p>
+            
+             <input type="text" class="input" id="mnumber" placeholder="Enter Your Number">
+            <br>
+            <input id="name" type="text" class="input" placeholder="Enter Your Name">
+            <br>
+            <textarea id="message" name="" id="" class="" placeholder="Enter Your Dear Message"></textarea >
+            <br>
+
+            <button class="link" style="visibility: hidden;">
+                Copy the URL
+            </button>
+            <br>
+
+            <button id="btn">Send With Love</button>
+        </div>
+    </div>
+
+
+
+</body>
+<script>
+
+    var url;
+
+    document.getElementById('btn')
+    .addEventListener('click',(e)=>{
+        console.log("hrllo")
+        e.preventDefault()
+        const num = String(document.getElementById('mnumber').value).trim()
+        const name= String(document.getElementById('name').value).trim()
+        const message = String(document.getElementById('message').value).trim()
+
+        console.log(num)
+
+        if(num==="" && name==="" && message==="")
+        {
+            alert("empty Filed")
+            return;
+        }
+
+        url = new URL('propose.html', window.location.href)
+
+        console.log(num)
+
+        url.searchParams.set('phone',num)
+        url.searchParams.set('name',name)
+        url.searchParams.set('message',message)
+
+        console.log(url.toString())
+
+        // document.getElementsByClassName('link')[0].innerHTML = url.toString()
+        document.getElementsByClassName('link')[0].style.visibility = 'visible'
+
+       alert("Your proposal link is ready! ❤️\nTap 'Copy' and send it to your special someone.");
+
+        
+
+    })
+
+     document.getElementsByClassName('link')[0]
+     .addEventListener('click',()=>{
+         document.getElementsByClassName('link')[0].innerHTML = "Copied! ✅"
+         let urlString = url.toString()
+         console.log(urlString)
+         navigator.clipboard.writeText(urlString)
+
+     })
+</script>
+</html>
